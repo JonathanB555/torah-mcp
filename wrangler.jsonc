@@ -29,7 +29,12 @@
 	],
 
 	// Fichiers statiques (vidéo du 770, affiches…) servis avant le Worker
-	"assets": { "directory": "public" },
+	// html_handling « none » : sans cela, Workers Assets redirige en 307 tout
+	// chemin finissant par .html vers le même chemin sans l'extension. Google
+	// vérifie la propriété du site en demandant le fichier à son URL exacte, et
+	// une redirection suffit à faire échouer la vérification. Le seul .html de
+	// public/ est ce fichier de vérification, donc rien d'autre n'en dépend.
+	"assets": { "directory": "public", "html_handling": "none" },
 
 	// Notification des retours des visiteurs (/retour) : le Worker envoie le
 	// message à une adresse de destination vérifiée du compte Cloudflare
