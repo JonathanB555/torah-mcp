@@ -39,8 +39,37 @@ const JOUR = 86_400_000;
  *  matin, comme le fait un calendrier. L'heure exacte de l'allumage dépend du
  *  coucher du soleil et ne se devine pas depuis un serveur.
  */
+/** Le fuseau qui fait foi pour compter les soirs.
+ *
+ *  Le Worker tourne en UTC, et compter les jours en UTC faisait retarder la
+ *  page d'un soir entre minuit et une heure du matin, heure française : le
+ *  6 décembre 2026 à 00 h 10 à Paris, elle annonçait encore le deuxième soir
+ *  alors que le troisième venait. Une heure de faux par nuit, sur huit nuits,
+ *  et précisément à l'heure où l'on rentre de l'allumage.
+ *
+ *  Paris plutôt que Jérusalem parce que le rav est à Marseille et que le
+ *  public de ce site est francophone. Un visiteur en Israël verra le compte
+ *  basculer une heure après sa propre minuit, ce qui est le moindre des deux
+ *  décalages possibles.
+ */
+const FUSEAU = "Europe/Paris";
+
+/** La date civile dans ce fuseau, en YYYY-MM-DD.
+ *
+ *  en-CA est le raccourci habituel pour obtenir ce format d'Intl sans
+ *  recoller les morceaux à la main.
+ */
+function jourCivil(now: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: FUSEAU,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
 export function rangDuJour(now: Date = new Date()): number {
-  const jour = Date.parse(now.toISOString().slice(0, 10) + "T00:00:00Z");
+  const jour = Date.parse(`${jourCivil(now)}T00:00:00Z`);
   for (const d of PREMIERS_SOIRS) {
     const n = Math.round((jour - Date.parse(`${d}T00:00:00Z`)) / JOUR) + 1;
     if (n >= 1 && n <= 9) return n;
