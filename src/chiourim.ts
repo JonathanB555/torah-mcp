@@ -11,6 +11,7 @@
 
 import type { Env } from "./sefaria";
 import { type Lang, altLinks, htmlAttrs, href, langSwitcher, colophon, t, saisonMiel, retourTab, suivre } from "./i18n";
+import { saisonHanouka, rubanHanouka } from "./hanouka";
 
 const CHANNEL_ID = "UCtqyBROvt1svSBieQqDAUBA";
 const CHANNEL_URL = "https://www.youtube.com/@meirattal6523";
@@ -529,8 +530,9 @@ ${altLinks(lang, "/chiourim")}
 <main>
   <nav>
     <a class="wm" href="${href(lang, "/")}"><img src="/icon.png" alt="" width="34" height="34"><b>Mamash</b>&nbsp;IA</a>
-    <span class="r">${saisonMiel() ? `<a class="navmiel" href="${href(lang, "/miel")}">${t(lang, { fr: "La feuille de miel", en: "The honey sheet", he: "דף הדבש" })}</a>` : ""}<a href="${href(lang, "/etude")}">${s.nav.etude}</a><a href="${href(lang, "/question")}">${s.nav.question}</a><a href="${href(lang, "/daf")}">${s.nav.daf}</a><a href="${href(lang, "/outils")}">${s.nav.outils}</a><a href="${href(lang, "/install")}"><strong>${s.nav.install}</strong></a>${langSwitcher(lang, "/chiourim")}</span>
+    <span class="r">${saisonMiel() ? `<a class="navmiel" href="${href(lang, "/miel")}">${t(lang, { fr: "La feuille de miel", en: "The honey sheet", he: "דף הדבש" })}</a>` : ""}${saisonHanouka() ? `<a href="${href(lang, "/hanouka")}" class="navhano">${t(lang, { fr: "Hanouka", en: "Hanukkah", he: "חנוכה" })}</a>` : ""}<a href="${href(lang, "/etude")}">${s.nav.etude}</a><a href="${href(lang, "/question")}">${s.nav.question}</a><a href="${href(lang, "/daf")}">${s.nav.daf}</a><a href="${href(lang, "/outils")}">${s.nav.outils}</a><a href="${href(lang, "/install")}"><strong>${s.nav.install}</strong></a>${langSwitcher(lang, "/chiourim")}</span>
   </nav>
+  ${rubanHanouka(lang)}
   <img class="sceau" src="/icon.png" alt="">
   <h1>${s.h1}</h1>
   <p class="muted">${s.lead}</p>

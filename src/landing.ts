@@ -4,7 +4,8 @@
  * le gabarit HTML/CSS/JS est unique, seules les chaînes changent.
  */
 
-import { type Lang, SITE, href, altLinks, langSwitcher, htmlAttrs, colophon, saisonMiel, retourTab, suivre } from "./i18n";
+import { type Lang, SITE, href, altLinks, langSwitcher, htmlAttrs, colophon, saisonMiel, t, retourTab, suivre } from "./i18n";
+import { saisonHanouka, rubanHanouka } from "./hanouka";
 import type { Env } from "./sefaria";
 import { chiourSemaine } from "./chiourim";
 
@@ -564,6 +565,8 @@ ${GA}
   nav .r .lang { padding-inline-start:.4rem; border-inline-start:1px solid var(--ink-15); }
   nav .r a.navmiel { background:var(--ink); color:var(--pop); padding:.34rem .7rem .38rem; background-image:none;
     box-shadow:0 3px 10px rgba(8,42,153,.2); transition:background .3s var(--ease), color .3s var(--ease); }
+  .navhano { color:#082a99; border-bottom:2px solid #ffd23f; }
+  .hrubanwrap { max-width:1100px; margin:1.6rem auto 0; padding:0 4vw; }
   nav .r a.navmiel:hover { background:var(--pop); color:var(--ink); }
   @media (max-width:720px) {
     nav { padding:.7rem 3vw; }
@@ -865,6 +868,7 @@ ${GA}
     ${saisonMiel() ? `<a href="${href(lang, "/miel")}" class="navmiel hide-m">${s.navMiel}</a>` : ""}
     ${saisonMiel() ? `<a href="${href(lang, "/roch-hachana")}" class="hide-m">${s.navRh}</a>` : ""}
     ${saisonMiel() ? `<a href="${href(lang, "/kippour")}" class="hide-m">${s.navKippour}</a>` : ""}
+    ${saisonHanouka() ? `<a href="${href(lang, "/hanouka")}" class="navhano hide-m">${t(lang, { fr: "Hanouka", en: "Hanukkah", he: "חנוכה" })}</a>` : ""}
     <a href="${href(lang, "/question")}" class="hide-m">${s.navQuestion}</a>
     <a href="${href(lang, "/chabbat")}" class="hide-m">${s.navChabbat}</a>
     <a href="${href(lang, "/chiourim")}" class="hide-m">${s.navChiourim}</a>
@@ -901,6 +905,8 @@ ${GA}
     ${s.tuiles.map((t2) => `<a class="tuile" href="${href(lang, t2.to)}"><b>${t2.t}</b><span>${t2.d}</span></a>`).join("\n    ")}
   </div>
 </header>
+
+${rubanHanouka(lang) ? `<div class="hrubanwrap">${rubanHanouka(lang)}</div>` : ""}
 
 ${chiour ? `<section class="chiousem rv" aria-label="${s.chiourLab}">
   <a class="csvig" href="${href(lang, "/chiourim")}">

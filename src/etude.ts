@@ -20,6 +20,7 @@
  */
 
 import { type Lang, altLinks, htmlAttrs, href, langSwitcher, colophon, t, saisonMiel, retourTab, suivre } from "./i18n";
+import { saisonHanouka, rubanHanouka } from "./hanouka";
 
 interface Niveau {
   fichier?: string;          // sous /etude/, absent tant que le document n'est pas prêt
@@ -271,8 +272,9 @@ ${altLinks(lang, chemin)}
 <main>
   <nav>
     <a class="wm" href="${href(lang, "/")}"><img src="/icon.png" alt="" width="34" height="34"><b>Mamash</b>&nbsp;IA</a>
-    <span class="r">${saisonMiel() ? `<a href="${href(lang, "/miel")}">${t(lang, { fr: "La feuille de miel", en: "The honey sheet", he: "דף הדבש" })}</a>` : ""}<a href="${href(lang, "/chiourim")}">${s.nav.chiourim}</a><a href="${href(lang, "/question")}">${s.nav.question}</a><a href="${href(lang, "/daf")}">${s.nav.daf}</a><a href="${href(lang, "/install")}"><strong>${s.nav.install}</strong></a>${langSwitcher(lang, chemin)}</span>
+    <span class="r">${saisonMiel() ? `<a href="${href(lang, "/miel")}">${t(lang, { fr: "La feuille de miel", en: "The honey sheet", he: "דף הדבש" })}</a>` : ""}${saisonHanouka() ? `<a href="${href(lang, "/hanouka")}" class="navhano">${t(lang, { fr: "Hanouka", en: "Hanukkah", he: "חנוכה" })}</a>` : ""}<a href="${href(lang, "/chiourim")}">${s.nav.chiourim}</a><a href="${href(lang, "/question")}">${s.nav.question}</a><a href="${href(lang, "/daf")}">${s.nav.daf}</a><a href="${href(lang, "/install")}"><strong>${s.nav.install}</strong></a>${langSwitcher(lang, chemin)}</span>
   </nav>
+  ${rubanHanouka(lang)}
   ${corps}
   <footer>${colophon(lang)}${suivre(lang)}</footer>
 </main>

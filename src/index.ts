@@ -27,6 +27,7 @@ import { journaliser, pageStats, csvStats, journaliserFeuille, journaliserAppel}
 import { genererChabbat, chabbatPage, servirGif, chabbatAJour, journaliserTache, etatChabbat } from "./chabbat";
 import { chiourimPage, rafraichirChiourim, chiourSemaine } from "./chiourim";
 import { etudeIndexHtml, etudePage } from "./etude";
+import { hanoukaHtml } from "./hanouka";
 import { limoudTools, limoudHandlers } from "./limoud";
 import { renderDaily, outilsHtml } from "./pages";
 import { mielPage, VILLES_MIEL } from "./miel";
@@ -489,6 +490,7 @@ export default {
           return html(await chabbatPage(env, lang));
         case "/chiourim": return html(await chiourimPage(env, lang), { "Cache-Control": "public, max-age=3600" });
         case "/etude": return html(etudeIndexHtml(lang), { "Cache-Control": "public, max-age=3600" });
+        case "/hanouka": return html(hanoukaHtml(lang), { "Cache-Control": "public, max-age=900" });
       }
       if (url.pathname === "/og.png") {
         const bytes = Uint8Array.from(atob(OG_JPEG_BASE64), (c) => c.charCodeAt(0));
