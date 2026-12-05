@@ -27,6 +27,7 @@ import { journaliser, pageStats, csvStats, journaliserFeuille, journaliserAppel}
 import { genererChabbat, chabbatPage, servirGif, chabbatAJour, journaliserTache, etatChabbat } from "./chabbat";
 import { chiourimPage, rafraichirChiourim, chiourSemaine } from "./chiourim";
 import { etudeIndexHtml, etudePage } from "./etude";
+import { sitemapXml, robotsTxt } from "./sitemap";
 import { hanoukaHtml } from "./hanouka";
 import { limoudTools, limoudHandlers } from "./limoud";
 import { renderDaily, outilsHtml } from "./pages";
@@ -265,6 +266,11 @@ function resterSurAncienDomaine(path: string): boolean {
     path === "/stats" || path === "/stats.csv" ||
     path === "/chabbat/generer" ||
     path === "/health" ||
+    // robots.txt se répond par hôte : un explorateur de torah-mcp.com doit
+    // l'obtenir là, et il y lira que la carte est sur mamash-ia.com. La carte
+    // elle-même n'est servie que par le domaine canonique, les autres hôtes y
+    // redirigent, pour qu'il n'en existe qu'une.
+    path === "/robots.txt" ||
     path === "/og.png" || path === "/icon.png" || path === "/favicon.ico"
   );
 }
@@ -465,6 +471,22 @@ export default {
         const page = etudePage(lang, path.slice("/etude/".length));
         if (page) return html(page, { "Cache-Control": "public, max-age=3600" });
       }
+
+      // La carte du site et le robots.txt ne dépendent pas de la langue : une
+      // seule réponse, qui porte les trois versions de chaque page. Ils sont
+      // placés avant le switch, qui travaille sur le chemin privé de son
+      // préfixe de langue et confondrait /sitemap.xml avec /en/sitemap.xml.
+      if (url.pathname === "/sitemap.xml") {
+        return new Response(sitemapXml(), {
+          headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600", ...CORS_HEADERS },
+        });
+      }
+      if (url.pathname === "/robots.txt") {
+        return new Response(robotsTxt(), {
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+        });
+      }
+
 
       switch (path) {
         case "/": return html(await landingHtml(lang, env));
