@@ -167,6 +167,43 @@ const BENEDICTIONS = [
  */
 const COURS = { id: "Gh0OFLHuDdU", min: 11 } as const;
 
+/** Les mots mêmes du Choulhan Aroukh, cités sans vocalisation.
+ *
+ *  Le sidour est vocalisé, le Choulhan Aroukh ne l'est pas. Les versets et les
+ *  bénédictions de cette page portent donc leur nikoud, et ces citations-ci
+ *  n'en portent aucun : y en ajouter reviendrait à l'inventer. Les abréviations
+ *  de l'imprimé sont gardées telles quelles (ואפי׳, וי״א, מצו׳), parce que
+ *  c'est ainsi que le texte se présente à qui l'ouvre.
+ *
+ *  Lues sur Sefaria le 5 décembre 2026, édition Maginei Eretz, Lemberg 1893.
+ */
+const CITATIONS = {
+  quiHabad: "וי\"א דכל אחד מבני הבית ידליק",
+  quiSef: "ואפי' אם רבים בני הבית לא ידליקו יותר",
+  ou: "מצו' להניחו בטפח הסמוך לפתח משמאל כדי שתהא מזוז' מימין ונר חנוכ' משמאל",
+  vendredi: "בערב שבת מדליקין נר חנוכה תחלה ואח\"כ נר שבת",
+  samedi: "מדליקין נר חנוכה בבית הכנסת קודם ההבדלה",
+} as const;
+
+/** Une colonne d'usage : ce qu'on fait, puis le texte qui le porte. */
+interface Usage { clair: string; he?: string; tr?: string }
+
+/** Une colonne de la comparaison des coutumes.
+ *
+ *  Le rav Meir Attal nous a demandé le 5 décembre 2026 que la page distingue
+ *  Habad et Séfarade au lieu de donner une règle unique, parce que sur
+ *  l'allumage les deux usages diffèrent pour de bon. L'étiquette porte donc le
+ *  nom de la coutume, lisible d'un coup d'œil.
+ */
+function colonne(tag: string, u: Usage, cls: string): string {
+  return `<article class="col ${cls}">
+    <span class="tag">${esc(tag)}</span>
+    <p class="cl">${esc(u.clair)}</p>
+    ${u.he ? `<p class="qhe" lang="he" dir="rtl">${esc(u.he)}</p>` : ""}
+    ${u.tr ? `<p class="qtr">${esc(u.tr)}</p>` : ""}
+  </article>`;
+}
+
 const T = {
   fr: {
     title: "Hanouka · Mamash IA",
@@ -206,6 +243,37 @@ const T = {
     coursMin: "min",
     coursPlus: "Tous les chiourim",
     coursPrivacy: "Vie privée",
+    tagHabad: "Habad",
+    tagSef: "Séfarade",
+    qui: "Qui allume",
+    quiIntro: "Les coutumes se séparent ici, et le Choulhan Aroukh porte les deux avis dans un seul paragraphe.",
+    quiHabadClair: "Le père et chaque garçon, chacun sa hanoukia.",
+    quiHabadTr: "Le Rama, au nom du Rambam : certains disent que chacun des gens de la maison allume, et telle est la coutume répandue. Il ajoute qu'on posera les lumières de chacun à un endroit distinct, pour qu'on voie combien chacun allume.",
+    quiSefClair: "Une seule hanoukia, et le chef de famille allume pour toute la maison.",
+    quiSefTr: "Le Mehaber : même si les gens de la maison sont nombreux, ils n'allument pas davantage.",
+    quiSource: "Choulhan Aroukh, Orah Hayim 671, 2",
+    ou: "Où la poser",
+    ouTr: "Il est prescrit de la poser dans le téfah proche de l'entrée, à gauche, pour que la mezouza soit à droite et la lumière de Hanouka à gauche. S'il n'y a pas de mezouza à cette porte, on la pose à droite.",
+    ouHauteur: "Plus haut que trois téfahim, et c'est une mitsva de la poser plus bas que dix, ce que la fiche du rav rend par « moins de quatre-vingts centimètres environ ». Elle signale aussi l'autre usage, à la fenêtre donnant sur la rue.",
+    ouSource: "Choulhan Aroukh, Orah Hayim 671, 7 et 671, 6",
+    quandHabad: "Juste après le coucher du soleil.",
+    quandSef: "À la sortie des étoiles.",
+    quandDuree: "Dans les deux cas, il faut assez d'huile pour une demi-heure. Le Choulhan Aroukh demande que la flamme tienne jusqu'à ce que le dernier passant ait quitté le marché, « ce qui fait environ une demi-heure », et donc qu'on y mette cette mesure d'huile.",
+    quandDureeSource: "Choulhan Aroukh, Orah Hayim 672, 2",
+    chab: "Vendredi et samedi soir",
+    chabIntro: "Deux fois au moins, la fête rencontre Chabbat, et l'ordre des gestes change.",
+    chabVend: "Le vendredi, avant Chabbat",
+    chabVendTr: "La veille de Chabbat, on allume d'abord la lumière de Hanouka, et ensuite celle de Chabbat. Le Rama ajoute qu'on dit les bénédictions comme en semaine, bien qu'on allume alors qu'il fait encore grand jour.",
+    chabVendSource: "Choulhan Aroukh, Orah Hayim 679, 1",
+    chabVendHuile: "La Michna Beroura précise qu'on allume après le plag haminha, qu'il faut assez d'huile pour tenir une demi-heure après la sortie des étoiles, et que si l'on n'en a pas pour toutes les lumières, l'une d'elles au moins doit tenir cette mesure. Elle ajoute qu'il convient de prier Minha avant d'allumer.",
+    chabVendHuileSource: "Michna Beroura 679, 2",
+    chabSam: "Le samedi soir, à la sortie de Chabbat",
+    chabSamTr: "À la synagogue, on allume la lumière de Hanouka avant la havdala.",
+    chabSamSource: "Choulhan Aroukh, Orah Hayim 681, 2",
+    chabSamMb: "Pour la maison, la Michna Beroura rapporte que le Taz et plusieurs aharonim tiennent l'inverse, la havdala d'abord, parce qu'elle revient plus souvent. Elle conclut qu'à la synagogue on ne change pas l'usage reçu, et qu'à la maison celui qui fait comme l'un a bien fait, celui qui fait comme l'autre a bien fait.",
+    chabSamMbSource: "Michna Beroura 681, 3",
+    chabSamFiche: "La fiche du rav tranche pour sa communauté, et pour Habad comme pour les Séfarades : à la synagogue, la hanoukia puis la havdala ; à la maison, la havdala puis la hanoukia.",
+    fiche: "Les usages pratiques de cette page viennent de la fiche de Rav Meir Attal, synagogue Ahavat Hinam, Or Torah Marseille. Les textes, eux, ont été ouverts et lus sur Sefaria.",
     nav: { etude: "L'étude", chiourim: "Chiourim", question: "Une question", install: "Installer le MCP" },
     uneQuestion: "Une question sur Hanouka ?",
     uneQuestionGo: "Posez-la",
@@ -248,6 +316,37 @@ const T = {
     coursMin: "min",
     coursPlus: "All the shiurim",
     coursPrivacy: "Privacy",
+    tagHabad: "Chabad",
+    tagSef: "Sephardi",
+    qui: "Who lights",
+    quiIntro: "The customs part company here, and the Shulchan Arukh carries both rulings in a single paragraph.",
+    quiHabadClair: "The father and each son, every one his own hanukkiah.",
+    quiHabadTr: "The Rema, in the name of the Rambam: some say that every one of the household members kindles, and such is the widespread custom. He adds that each should place his lights in a distinct spot, so that it is apparent how many each one is kindling.",
+    quiSefClair: "A single hanukkiah, and the head of the household lights for everyone.",
+    quiSefTr: "The Mechaber: even if the household members are many, they do not kindle more.",
+    quiSource: "Shulchan Arukh, Orach Chayim 671:2",
+    ou: "Where to place it",
+    ouTr: "It is a mitzvah to place it in the handsbreadth closest to the entrance, on the left, so that the mezuzah is on the right and the Hanukkah light on the left. If that doorway has no mezuzah, it goes on the right.",
+    ouHauteur: "Higher than three handsbreadths, and it is a mitzvah to place it lower than ten, which the rav's sheet renders as under about eighty centimetres. It also notes the other custom, at the window facing the street.",
+    ouSource: "Shulchan Arukh, Orach Chayim 671:7 and 671:6",
+    quandHabad: "Just after sunset.",
+    quandSef: "At the emergence of the stars.",
+    quandDuree: "Either way, there must be oil enough for half an hour. The Shulchan Arukh requires that the flame hold until the last passer-by has left the marketplace, which is about half an hour, and that one therefore put in that measure of oil.",
+    quandDureeSource: "Shulchan Arukh, Orach Chayim 672:2",
+    chab: "Friday and Saturday night",
+    chabIntro: "At least twice, the festival meets Shabbat, and the order of the acts changes.",
+    chabVend: "On Friday, before Shabbat",
+    chabVendTr: "On the eve of Shabbat one kindles the Hanukkah light first, and the Shabbat light after it. The Rema adds that the blessings are said as on a weekday, even though one kindles while it is still broad daylight.",
+    chabVendSource: "Shulchan Arukh, Orach Chayim 679:1",
+    chabVendHuile: "The Mishnah Berurah specifies that one kindles after plag haminha, that there must be oil enough to burn half an hour past nightfall, and that if there is not enough for all the lights, at least one of them must hold that measure. It adds that it is fitting to pray Minha before kindling.",
+    chabVendHuileSource: "Mishnah Berurah 679:2",
+    chabSam: "On Saturday night, as Shabbat goes out",
+    chabSamTr: "In the synagogue, the Hanukkah light is kindled before havdalah.",
+    chabSamSource: "Shulchan Arukh, Orach Chayim 681:2",
+    chabSamMb: "For the home, the Mishnah Berurah reports that the Taz and several later authorities hold the reverse, havdalah first, because it is the more frequent mitzvah. It concludes that in the synagogue the received custom is not changed, and that at home whoever does as the one master has done well, and whoever does as the other has done well.",
+    chabSamMbSource: "Mishnah Berurah 681:3",
+    chabSamFiche: "The rav's sheet rules for his community, for Chabad and Sephardim alike: in the synagogue, the hanukkiah then havdalah; at home, havdalah then the hanukkiah.",
+    fiche: "The practical customs on this page come from the sheet by Rav Meir Attal, Ahavat Hinam synagogue, Or Torah Marseille. The texts themselves were opened and read on Sefaria.",
     nav: { etude: "The study", chiourim: "Shiurim", question: "Ask a question", install: "Install the MCP" },
     uneQuestion: "A question about Hanukkah?",
     uneQuestionGo: "Ask it",
@@ -290,6 +389,37 @@ const T = {
     coursMin: "דק׳",
     coursPlus: "כל השיעורים",
     coursPrivacy: "פרטיות",
+    tagHabad: "חב״ד",
+    tagSef: "ספרד",
+    qui: "מי מדליק",
+    quiIntro: "כאן נחלקים המנהגים, והשולחן ערוך מביא את שתי הדעות בסעיף אחד.",
+    quiHabadClair: "האב וכל בן, כל אחד חנוכייה משלו.",
+    quiHabadTr: "הרמ״א, בשם הרמב״ם: ויש אומרים שכל אחד מבני הבית מדליק, וכן המנהג פשוט. והוא מוסיף שייתן כל אחד נרותיו במקום מיוחד, כדי שיהיה היכר כמה נרות מדליקין.",
+    quiSefClair: "חנוכייה אחת, ובעל הבית מדליק עבור כל בני הבית.",
+    quiSefTr: "המחבר: ואפילו אם רבים בני הבית, לא ידליקו יותר.",
+    quiSource: "שולחן ערוך, אורח חיים תרע״א, ב",
+    ou: "היכן מניחים",
+    ouTr: "מצווה להניחו בטפח הסמוך לפתח משמאל, כדי שתהא מזוזה מימין ונר חנוכה משמאל. ואם אין מזוזה באותו פתח, מניחו מימין.",
+    ouHauteur: "למעלה משלושה טפחים, ומצווה להניחו למטה מעשרה, מה שהדף של הרב מתרגם לפחות משמונים סנטימטר בערך. הוא מציין גם את המנהג האחר, בחלון הפונה לרחוב.",
+    ouSource: "שולחן ערוך, אורח חיים תרע״א, ז ותרע״א, ו",
+    quandHabad: "מיד לאחר שקיעת החמה.",
+    quandSef: "בצאת הכוכבים.",
+    quandDuree: "בשני המנהגים צריך שמן לחצי שעה. השולחן ערוך דורש שתדלק עד שתכלה רגל מן השוק, שהוא כמו חצי שעה, ולכן ייתן בה שיעור זה של שמן.",
+    quandDureeSource: "שולחן ערוך, אורח חיים תרע״ב, ב",
+    chab: "ערב שבת ומוצאי שבת",
+    chabIntro: "פעמיים לפחות פוגש החג את השבת, וסדר המעשים משתנה.",
+    chabVend: "בערב שבת",
+    chabVendTr: "בערב שבת מדליקין נר חנוכה תחילה ואחר כך נר שבת. הרמ״א מוסיף שמברכים עליהם כמו בחול, אף על פי שמדליקין בעוד היום גדול.",
+    chabVendSource: "שולחן ערוך, אורח חיים תרע״ט, א",
+    chabVendHuile: "המשנה ברורה מדייקת שמדליקין לאחר פלג המנחה, שצריך שמן שידלק חצי שעה אחר צאת הכוכבים, ושאם אין די לכל הנרות, אחת מהן לפחות תדלק שיעור זה. ומוסיפה שנכון לכתחילה להתפלל מנחה תחילה ואחר כך להדליק.",
+    chabVendHuileSource: "משנה ברורה תרע״ט, ב",
+    chabSam: "במוצאי שבת",
+    chabSamTr: "בבית הכנסת מדליקין נר חנוכה קודם ההבדלה.",
+    chabSamSource: "שולחן ערוך, אורח חיים תרפ״א, ב",
+    chabSamMb: "לעניין הבית, המשנה ברורה מביאה שהט״ז וכמה אחרונים סוברים להפך, הבדלה תחילה, משום שהיא תדירה. ומסקנתה שבבית הכנסת אין לשנות את המנהג, ובבית דעביד כמר עביד ודעביד כמר עביד.",
+    chabSamMbSource: "משנה ברורה תרפ״א, ג",
+    chabSamFiche: "הדף של הרב מכריע עבור קהילתו, לחב״ד ולספרדים כאחד: בבית הכנסת, חנוכייה ואחר כך הבדלה; בבית, הבדלה ואחר כך חנוכייה.",
+    fiche: "המנהגים המעשיים בדף זה באים מהדף של הרב מאיר אטל, בית הכנסת אהבת חינם, אור תורה מרסיי. המקורות עצמם נפתחו ונקראו בספריא.",
     nav: { etude: "הלימוד", chiourim: "שיעורים", question: "שאלה", install: "התקנת ה-MCP" },
     uneQuestion: "שאלה על חנוכה?",
     uneQuestionGo: "לשאול",
@@ -352,6 +482,11 @@ export function hanoukaHtml(lang: Lang, now = new Date()): string {
     <p class="bph">${esc(b.ph)}</p>
     <p class="btr">${esc(lang === "en" ? b.en : lang === "he" ? "" : b.fr)}</p>
   </article>`).join("\n");
+
+  const duo = (habad: Usage, sefarade: Usage) => `<div class="duo">
+    ${colonne(s.tagHabad, habad, "habad")}
+    ${colonne(s.tagSef, sefarade, "sef")}
+  </div>`;
 
   const section = (titre: string, texte: string, source: string) => `<section class="bloc">
     <h2>${esc(titre)}</h2>
@@ -443,6 +578,21 @@ ${altLinks(lang, "/hanouka")}
   .nerot { margin:2.6rem 0 0; background:rgba(8,42,153,.05); padding:1.3rem 1.2rem; max-width:70ch; }
   .nerot h2 { font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.3rem; margin:0 0 .6rem; }
   .nerot .bhe { font-size:1.2rem; }
+  /* ---- les deux coutumes, côte à côte ---- */
+  .duo { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem; margin:1.1rem 0 1.1rem; }
+  @media (max-width:640px) { .duo { grid-template-columns:1fr; } }
+  .col { border:1.5px solid var(--ink-15); padding:1rem 1.05rem 1.05rem; }
+  .col .tag { font:900 .62rem/1 "Rubik","Arial Black",sans-serif; letter-spacing:.11em; text-transform:uppercase; padding:.3rem .5rem .34rem; display:inline-block; margin:0 0 .7rem; }
+  [dir="rtl"] .col .tag { font-family:"Frank Ruhl Libre",serif; font-weight:700; font-size:.76rem; letter-spacing:.02em; }
+  .col.habad .tag { background:var(--pop); color:var(--ink); }
+  .col.sef .tag { background:var(--ink); color:var(--pop); }
+  .col .cl { font-weight:600; margin:0; }
+  .col .qtr { margin:0; font-size:.92rem; color:var(--muted); }
+  .qhe { font-family:"Frank Ruhl Libre",serif; font-size:1.12rem; line-height:1.8; margin:.55rem 0; }
+  .bloc h3 { font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.14rem; margin:1.7rem 0 .4rem; }
+  [dir="rtl"] .bloc h3 { font-family:"Frank Ruhl Libre",Georgia,serif; font-weight:700; }
+  .fichetr { border-inline-start:3px solid var(--ink); padding-inline-start:.6rem; margin:.9rem 0 0; font-size:.93rem; }
+  .fiche { margin:2.2rem 0 0; max-width:66ch; border-top:1px solid var(--ink-15); padding-top:.9rem; font-size:.86rem; color:var(--muted); }
   /* ---- le chiour du rav : lecture au clic, rien avant ---- */
   .cours { margin:3rem 0 0; max-width:66ch; }
   .cours h2 { font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.5rem; margin:0 0 .5rem; }
@@ -492,7 +642,55 @@ ${altLinks(lang, "/hanouka")}
   ${section(s.branches, s.branchesTexte, s.branchesSource)}
   ${section(s.histoire, esc(s.histoireTexte), s.histoireSource)}
   ${section(s.combien, esc(s.combienTexte), s.combienSource)}
-  ${section(s.quand, esc(s.quandTexte), s.quandSource)}
+
+  <section class="bloc">
+    <h2>${esc(s.qui)}</h2>
+    <p>${esc(s.quiIntro)}</p>
+    ${duo(
+      { clair: s.quiHabadClair, he: CITATIONS.quiHabad, tr: s.quiHabadTr },
+      { clair: s.quiSefClair, he: CITATIONS.quiSef, tr: s.quiSefTr },
+    )}
+    <p class="src">${esc(s.quiSource)}</p>
+  </section>
+
+  <section class="bloc">
+    <h2>${esc(s.quand)}</h2>
+    ${duo({ clair: s.quandHabad }, { clair: s.quandSef })}
+    <p>${esc(s.quandTexte)}</p>
+    <p class="src">${esc(s.quandSource)}</p>
+    <p>${esc(s.quandDuree)}</p>
+    <p class="src">${esc(s.quandDureeSource)}</p>
+  </section>
+
+  <section class="bloc">
+    <h2>${esc(s.ou)}</h2>
+    <p class="qhe" lang="he" dir="rtl">${esc(CITATIONS.ou)}</p>
+    <p>${esc(s.ouTr)}</p>
+    <p>${esc(s.ouHauteur)}</p>
+    <p class="src">${esc(s.ouSource)}</p>
+  </section>
+
+  <section class="bloc">
+    <h2>${esc(s.chab)}</h2>
+    <p>${esc(s.chabIntro)}</p>
+
+    <h3>${esc(s.chabVend)}</h3>
+    <p class="qhe" lang="he" dir="rtl">${esc(CITATIONS.vendredi)}</p>
+    <p>${esc(s.chabVendTr)}</p>
+    <p class="src">${esc(s.chabVendSource)}</p>
+    <p>${esc(s.chabVendHuile)}</p>
+    <p class="src">${esc(s.chabVendHuileSource)}</p>
+
+    <h3>${esc(s.chabSam)}</h3>
+    <p class="qhe" lang="he" dir="rtl">${esc(CITATIONS.samedi)}</p>
+    <p>${esc(s.chabSamTr)}</p>
+    <p class="src">${esc(s.chabSamSource)}</p>
+    <p>${esc(s.chabSamMb)}</p>
+    <p class="src">${esc(s.chabSamMbSource)}</p>
+    <p class="fichetr">${esc(s.chabSamFiche)}</p>
+  </section>
+
+  <p class="fiche">${esc(s.fiche)}</p>
 
   <section class="cours">
     <h2>${esc(s.cours)}</h2>
