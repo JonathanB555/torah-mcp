@@ -155,6 +155,18 @@ const BENEDICTIONS = [
   },
 ] as const;
 
+/** Le chiour du rav sur la fête.
+ *
+ *  Un seul cours de la chaîne porte sur Hanouka. Son identifiant, son titre,
+ *  son auteur et sa durée ont été relus auprès de YouTube (oEmbed) le
+ *  5 décembre 2026 : « Hanouka, résister par la lumière », rav Meir Attal,
+ *  683 secondes. Rien ici ne vient de ma mémoire.
+ *
+ *  Il est défini ici plutôt qu'importé de chiourim.ts, qui importe déjà ce
+ *  module : un cycle d'import pour une ligne ne vaut pas la fragilité.
+ */
+const COURS = { id: "Gh0OFLHuDdU", min: 11 } as const;
+
 const T = {
   fr: {
     title: "Hanouka · Mamash IA",
@@ -187,6 +199,13 @@ const T = {
     nerotTexte: "Ces lumières que nous allumons, c'est pour les miracles, les prodiges, les délivrances et les combats que tu as faits pour nos pères, en ces jours-là, à cette époque, par tes prêtres saints. Et pendant les huit jours de Hanouka, ces lumières sont saintes.",
     nerotHe: "הַנֵּרוֹת הַלָּלוּ אָנוּ מַדְלִיקִין עַל הַנִּסִּים וְעַל הַנִּפְלָאוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַמִּלְחָמוֹת, שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה, עַל יְדֵי כֹּהֲנֶיךָ הַקְּדוֹשִׁים. וְכָל מִצְוַת שְׁמוֹנַת יְמֵי חֲנֻכָּה, הַנֵּרוֹת הַלָּלוּ קֹדֶשׁ הֵם",
     nerotSource: "Sidour, service de Hanouka",
+    cours: "Le cours du rav",
+    coursNote: "Rav Meir Attal, onze minutes sur la fête. La vidéo est hébergée par YouTube et lue au clic seulement, par youtube-nocookie : rien ne part avant que vous ne cliquiez.",
+    coursTitre: "Hanouka, résister par la lumière",
+    coursLire: "Lire",
+    coursMin: "min",
+    coursPlus: "Tous les chiourim",
+    coursPrivacy: "Vie privée",
     nav: { etude: "L'étude", chiourim: "Chiourim", question: "Une question", install: "Installer le MCP" },
     uneQuestion: "Une question sur Hanouka ?",
     uneQuestionGo: "Posez-la",
@@ -222,6 +241,13 @@ const T = {
     nerotTexte: "These lights we kindle are for the miracles, the wonders, the deliverances and the battles You performed for our fathers, in those days, at this season, through Your holy priests. And throughout the eight days of Hanukkah, these lights are holy.",
     nerotHe: "הַנֵּרוֹת הַלָּלוּ אָנוּ מַדְלִיקִין עַל הַנִּסִּים וְעַל הַנִּפְלָאוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַמִּלְחָמוֹת, שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה, עַל יְדֵי כֹּהֲנֶיךָ הַקְּדוֹשִׁים. וְכָל מִצְוַת שְׁמוֹנַת יְמֵי חֲנֻכָּה, הַנֵּרוֹת הַלָּלוּ קֹדֶשׁ הֵם",
     nerotSource: "Siddur, Hanukkah service",
+    cours: "The rav's lesson",
+    coursNote: "Rav Meir Attal, eleven minutes on the festival, in French. The video is hosted by YouTube and plays on click only, through youtube-nocookie: nothing leaves before you click.",
+    coursTitre: "Hanouka, résister par la lumière",
+    coursLire: "Play",
+    coursMin: "min",
+    coursPlus: "All the shiurim",
+    coursPrivacy: "Privacy",
     nav: { etude: "The study", chiourim: "Shiurim", question: "Ask a question", install: "Install the MCP" },
     uneQuestion: "A question about Hanukkah?",
     uneQuestionGo: "Ask it",
@@ -257,6 +283,13 @@ const T = {
     nerotTexte: "הנרות הללו אנו מדליקין על הניסים ועל הנפלאות ועל התשועות ועל המלחמות שעשית לאבותינו בימים ההם בזמן הזה, על ידי כוהניך הקדושים. וכל שמונת ימי חנוכה הנרות הללו קודש הם.",
     nerotHe: "הַנֵּרוֹת הַלָּלוּ אָנוּ מַדְלִיקִין עַל הַנִּסִּים וְעַל הַנִּפְלָאוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַמִּלְחָמוֹת, שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה, עַל יְדֵי כֹּהֲנֶיךָ הַקְּדוֹשִׁים. וְכָל מִצְוַת שְׁמוֹנַת יְמֵי חֲנֻכָּה, הַנֵּרוֹת הַלָּלוּ קֹדֶשׁ הֵם",
     nerotSource: "סידור, סדר הדלקת נר חנוכה",
+    cours: "השיעור של הרב",
+    coursNote: "הרב מאיר אטל, אחת עשרה דקות על החג, בצרפתית. הסרטון מתארח ביוטיוב ומתנגן בלחיצה בלבד, דרך youtube-nocookie: דבר אינו נשלח לפני שתלחצו.",
+    coursTitre: "Hanouka, résister par la lumière",
+    coursLire: "לצפייה",
+    coursMin: "דק׳",
+    coursPlus: "כל השיעורים",
+    coursPrivacy: "פרטיות",
     nav: { etude: "הלימוד", chiourim: "שיעורים", question: "שאלה", install: "התקנת ה-MCP" },
     uneQuestion: "שאלה על חנוכה?",
     uneQuestionGo: "לשאול",
@@ -410,6 +443,25 @@ ${altLinks(lang, "/hanouka")}
   .nerot { margin:2.6rem 0 0; background:rgba(8,42,153,.05); padding:1.3rem 1.2rem; max-width:70ch; }
   .nerot h2 { font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.3rem; margin:0 0 .6rem; }
   .nerot .bhe { font-size:1.2rem; }
+  /* ---- le chiour du rav : lecture au clic, rien avant ---- */
+  .cours { margin:3rem 0 0; max-width:66ch; }
+  .cours h2 { font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.5rem; margin:0 0 .5rem; }
+  .cnote { color:var(--muted); font-size:.92rem; margin:0 0 1.1rem; max-width:58ch; }
+  .cours .v { cursor:pointer; margin:0; max-width:34rem; }
+  .cours .th { position:relative; display:block; aspect-ratio:16/9; overflow:hidden; border:1.5px solid var(--ink-15); background:var(--ink-15); transition:border-color .3s var(--ease); }
+  .cours .v:hover .th { border-color:var(--ink); }
+  .cours .th img { width:100%; height:100%; object-fit:cover; display:block; }
+  .cours .th iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .cours .pl { position:absolute; inset-inline-start:.7rem; bottom:.55rem; font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1rem; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.55); }
+  [dir="rtl"] .cours .pl { font-family:"Frank Ruhl Libre",Georgia,serif; font-weight:700; }
+  .cours .v:hover .pl::before { content:"→ "; }
+  [dir="rtl"] .cours .v:hover .pl::before { content:"← "; }
+  .cours figcaption { padding:.55rem .1rem 0; display:flex; gap:.8rem; align-items:baseline; }
+  .cours .vt { font-size:.95rem; line-height:1.45; flex:1; min-width:0; overflow-wrap:anywhere; }
+  .cours .vd { font-size:.78rem; letter-spacing:.1em; opacity:.55; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .cplus { margin:.9rem 0 0; font-size:.86rem; color:var(--muted); }
+  .cplus a { color:var(--muted); text-decoration:none; border-bottom:1px solid var(--ink-15); }
+  .cplus a:hover { color:var(--ink); border-bottom-color:var(--pop); }
   .pose { margin:3rem 0 0; border-top:3px solid var(--pop); padding-top:1.3rem; }
   .pose h2 { font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:1.3rem; margin:0 0 .7rem; }
   .pose a { display:inline-block; font:900 .66rem/1 "Rubik","Arial Black",sans-serif; letter-spacing:.09em; text-transform:uppercase; text-decoration:none; background:var(--ink); color:var(--pop); padding:.68rem .9rem .72rem; }
@@ -441,6 +493,16 @@ ${altLinks(lang, "/hanouka")}
   ${section(s.histoire, esc(s.histoireTexte), s.histoireSource)}
   ${section(s.combien, esc(s.combienTexte), s.combienSource)}
   ${section(s.quand, esc(s.quandTexte), s.quandSource)}
+
+  <section class="cours">
+    <h2>${esc(s.cours)}</h2>
+    <p class="cnote">${esc(s.coursNote)}</p>
+    <figure class="v" data-id="${COURS.id}">
+      <span class="th"><img loading="lazy" width="480" height="360" src="https://i.ytimg.com/vi/${COURS.id}/hqdefault.jpg" alt=""><span class="pl">[ ${esc(s.coursLire)} ]</span></span>
+      <figcaption><span class="vt">${esc(s.coursTitre)}</span><span class="vd">${COURS.min} ${esc(s.coursMin)}</span></figcaption>
+    </figure>
+    <p class="cplus"><a href="${href(lang, "/chiourim")}">${esc(s.coursPlus)}</a> · <a href="${href(lang, "/privacy")}">${esc(s.coursPrivacy)}</a></p>
+  </section>
 
   <section class="bened">
     <h2>${esc(s.bened)}</h2>
@@ -504,6 +566,24 @@ ${retourTab(lang, "/hanouka")}
     flamme(0).classList.add("on");
     for (var i = 1; i <= SOIR; i++) basculerVers(i, true);
   }
+})();
+
+// Le chiour : on ne demande rien à YouTube avant le clic. La vignette vient
+// d'i.ytimg (une image), et le lecteur n'est créé qu'au clic.
+(function () {
+  var fig = document.querySelector(".cours .v");
+  if (!fig) return;
+  fig.addEventListener("click", function () {
+    var id = fig.getAttribute("data-id");
+    var th = fig.querySelector(".th");
+    if (!id || !th || th.querySelector("iframe")) return;
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    th.innerHTML = "";
+    th.appendChild(f);
+  });
 })();
 </script>
 </body>
