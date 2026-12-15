@@ -12,7 +12,11 @@
 	// Deux tirs plutôt qu'un : le vendredi 11 septembre a été manqué en
 	// silence et la page est restée douze jours en arrière. Le second
 	// passage ne refait rien si le premier a réussi (garde siAbsent).
-	"triggers": { "crons": ["0 12 * * WED", "0 13-22 * * WED", "0 6-22 * * THU", "0 5-16 * * FRI"] },
+	// Le message du Chabbat qui vient est composé le dimanche matin, puis
+	// repris d'heure en heure tant qu'il manque. La première tentative doit
+	// rester accordée à AVANCE_H dans src/chabbat.ts, qui vaut 114 heures.
+	// Aucun déclencheur ne tombe le samedi, et c'est voulu.
+	"triggers": { "crons": ["0 6 * * SUN", "0 7-22 * * SUN", "0 6-22 * * MON-THU", "0 5-16 * * FRI"] },
 	"upload_source_maps": true,
 
 	// URL canonique : torah-mcp.com (domaine custom Cloudflare). L'adresse

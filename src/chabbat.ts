@@ -1,5 +1,5 @@
 /**
- * Le WhatsApp de Chabbat, généré chaque mercredi après-midi (cron), publié sur
+ * Le WhatsApp de Chabbat, généré chaque dimanche matin (cron), publié sur
  * /chabbat en trois langues avec [ Copier ] et [ Partager sur WhatsApp ].
  *
  * Génération : les données réelles (paracha, haftara, daf yomi, zmanim
@@ -187,13 +187,27 @@ export function vendrediCourant(now = new Date()): string {
 
 /** Combien d'heures avant le vendredi tombe le premier déclencheur.
  *
- *  Jonathan veut le message disponible dès le mercredi après-midi, pour avoir
- *  le temps de le relire et de le faire circuler. Soixante heures avant le
- *  vendredi à 0 h UTC, c'est le mercredi à 12 h UTC, soit 13 h à Paris en
- *  hiver et 14 h en été. La valeur doit rester accordée au cron de
- *  wrangler.jsonc, « 0 12 * * WED ».
+ *  Le 15 décembre 2026, Jonathan ouvre la page un mardi et y trouve encore
+ *  Miketz, alors que Vayigach vient. La date visée était pourtant la bonne :
+ *  vendrediCourant pointe sur le vendredi qui vient dès le dimanche. Ce qui
+ *  manquait, c'était la composition, qui n'avait pas lieu avant le mercredi.
+ *  La page servait donc le Chabbat passé du samedi soir au mercredi midi,
+ *  quatre jours sur sept.
+ *
+ *  Le basculement se fait maintenant le dimanche, comme il l'a demandé : on
+ *  sort de Chabbat, et la semaine qui s'ouvre est déjà celle de la paracha
+ *  suivante. Cent quatorze heures avant le vendredi à 0 h UTC, c'est le
+ *  dimanche à 6 h UTC, soit 7 h à Paris en hiver et 8 h en été.
+ *
+ *  Rien n'y perd en justesse : tout ce que porte le message, la paracha, la
+ *  date hébraïque, les horaires des trois villes, se déduit de la date du
+ *  samedi et ne bouge plus. L'écrire six jours à l'avance ou deux revient au
+ *  même, sauf que le lecteur du lundi n'est plus devant la semaine passée.
+ *
+ *  La valeur doit rester accordée au premier cron de wrangler.jsonc,
+ *  « 0 6 * * SUN ».
  */
-const AVANCE_H = 60;
+const AVANCE_H = 114;
 
 /** La composition de la semaine est-elle attendue à cet instant ?
  *
@@ -533,7 +547,7 @@ const T = {
     title: "Le WhatsApp de Chabbat · Mamash IA",
     desc: "Le message de Chabbat de la semaine (paracha, horaires, un fil et une morale), prêt à copier dans WhatsApp.",
     h1: 'Le <strong>WhatsApp</strong> de Chabbat.',
-    chapeau: "Chaque mercredi après-midi, le site compose le message du Chabbat qui vient : la paracha, les horaires de Paris, Marseille et Genève, un fil, une morale : la haftara réellement lue avant d'être citée. Copiez, envoyez.",
+    chapeau: "Chaque dimanche matin, le site compose le message du Chabbat qui vient : la paracha, les horaires de Paris, Marseille et Genève, un fil, une morale : la haftara réellement lue avant d'être citée. Copiez, envoyez.",
     copier: "Copier le message",
     partager: "Partager sur WhatsApp",
     copie: "Copié.",
@@ -552,7 +566,7 @@ const T = {
     gifCredit: "GIF via Tenor.",
     colle: "Message copié, collez-le dans la conversation (Cmd+V ou Ctrl+V).",
     ouvert: "WhatsApp Web s'ouvre avec le message déjà écrit, choisissez le destinataire. (Il est aussi copié : Cmd+V si besoin.)",
-    vide: "Le premier message sera composé mercredi après-midi, revenez alors, ou recevez-le en installant Torah MCP dans Claude.",
+    vide: "Le premier message sera composé dimanche matin, revenez alors, ou recevez-le en installant Torah MCP dans Claude.",
     genere: "Composé le",
     retard: "Ce message est celui du Chabbat précédent. Celui de cette semaine est en cours de composition, revenez dans quelques minutes.",
     nav: { question: "Une question", daf: "Le daf", outils: "Outils", install: "Installer le MCP" },
@@ -562,7 +576,7 @@ const T = {
     title: "The Shabbat WhatsApp · Mamash IA",
     desc: "This week's Shabbat message (parashah, candle-lighting times, one thread and one lesson), ready to paste into WhatsApp.",
     h1: 'The Shabbat <strong>WhatsApp</strong>.',
-    chapeau: "Every Wednesday afternoon the site composes the coming Shabbat's message: the parashah, times for Paris, Marseille and Geneva, one thread, one lesson : the haftarah actually read before being quoted. Copy it, send it.",
+    chapeau: "Every Sunday morning the site composes the coming Shabbat's message: the parashah, times for Paris, Marseille and Geneva, one thread, one lesson : the haftarah actually read before being quoted. Copy it, send it.",
     copier: "Copy the message",
     partager: "Share on WhatsApp",
     copie: "Copied.",
@@ -581,7 +595,7 @@ const T = {
     gifCredit: "GIFs via Tenor.",
     colle: "Message copied, paste it into the conversation (Cmd+V or Ctrl+V).",
     ouvert: "WhatsApp Web opens with the message already written, just pick the recipient. (It is copied too: Cmd+V if needed.)",
-    vide: "The first message will be composed on Wednesday afternoon, come back then, or get it by installing Torah MCP in Claude.",
+    vide: "The first message will be composed on Sunday morning, come back then, or get it by installing Torah MCP in Claude.",
     genere: "Composed on",
     retard: "This is the previous Shabbat\u2019s message. This week\u2019s is being composed, come back in a few minutes.",
     nav: { question: "Ask a question", daf: "The daf", outils: "Tools", install: "Install the MCP" },
@@ -591,7 +605,7 @@ const T = {
     title: "הוואטסאפ של שבת · Mamash IA",
     desc: "מסר השבת של השבוע (פרשה, זמני הדלקת נרות, חוט אחד ומוסר אחד) מוכן להדבקה בוואטסאפ.",
     h1: 'הוואטסאפ של <strong>שבת</strong>.',
-    chapeau: "בכל יום רביעי אחר הצהריים האתר מחבר את המסר של השבת הקרובה: הפרשה, זמני פריז, מרסיי וז'נבה, חוט אחד, מוסר אחד : ההפטרה נקראת באמת לפני שהיא מצוטטת. העתיקו ושלחו.",
+    chapeau: "בכל יום ראשון בבוקר האתר מחבר את המסר של השבת הקרובה: הפרשה, זמני פריז, מרסיי וז'נבה, חוט אחד, מוסר אחד : ההפטרה נקראת באמת לפני שהיא מצוטטת. העתיקו ושלחו.",
     copier: "העתקת המסר",
     partager: "שיתוף בוואטסאפ",
     copie: "הועתק.",
@@ -610,7 +624,7 @@ const T = {
     gifCredit: "גיפים דרך Tenor.",
     colle: "ההודעה הועתקה, הדביקו אותה בשיחה (Cmd+V או Ctrl+V).",
     ouvert: "וואטסאפ ווב נפתח וההודעה כבר כתובה, בחרו נמען. (היא גם הועתקה: Cmd+V במידת הצורך.)",
-    vide: "המסר הראשון יחובר ביום רביעי אחר הצהריים, חזרו אז, או קבלו אותו בהתקנת Torah MCP ב-Claude.",
+    vide: "המסר הראשון יחובר ביום ראשון בבוקר, חזרו אז, או קבלו אותו בהתקנת Torah MCP ב-Claude.",
     genere: "חובר בתאריך",
     retard: "זהו המסר של שבת שעברה. המסר של השבוע מתחבר כעת, חזרו בעוד כמה דקות.",
     nav: { question: "שאלה", daf: "הדף", outils: "כלים", install: "התקנת ה-MCP" },
